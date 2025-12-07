@@ -191,7 +191,7 @@ export const UpdateModalWithPermit: FC<ContextModalProps<UpdateModalProps>> = ({
          */
         //TODO: a voir la gestion plus complexe de l'allowance avec multiple création d'offres
         const amountInWeiToPermit =
-          BigNumber(oldAllowanceOfferToken._hex).comparedTo(oldAmountInWei) > 0
+          BigNumber(oldAllowanceOfferToken._hex).comparedTo(oldAmountInWei)?? 0 > 0
             ? BigNumber(oldAllowanceOfferToken._hex)
                 .plus(formValues.amount)
                 .minus(oldAmountInWei)

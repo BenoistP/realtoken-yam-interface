@@ -144,6 +144,7 @@ const handler: NextApiHandler = async (
 
     // const [communityApiToken,wlTokens] = await Promise.all([getTokenFromCommunityAPI,getWhitelistedProperties(parseInt(chainId))]);
     const [communityApiToken] = await Promise.all([getTokenFromCommunityAPI]);
+    console.dir(communityApiToken.length);
     const tokens = await getTokens(parseInt(chainId), communityApiToken, []);
 
     // const extendedTokens = tokenToGetPrice.get(parseInt(chainId))?.filter(token => !token.isBuyToken) ?? [] as PropertiesToken[];

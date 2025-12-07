@@ -21,6 +21,23 @@ export const useWlProperties: UseWlProperties = () => {
             if(!chainId || !account) return [];
 
             const prefix = CHAINS[chainId as ChainsID].graphPrefixes.realtoken;
+
+            // console.log(`
+            //     query getWlProperties{
+            //     ${prefix}{
+            //         account(id: "${account.toLowerCase()}") {
+            //         userIds{
+            //             userId
+            //             attributeKeys
+            //             trustedIntermediary{
+            //             address 
+            //             weight
+            //             }
+            //         }
+            //         }
+            //     }
+            //     }
+            // `);
         
             const { data } = await apiClient.query({
             query: gql`

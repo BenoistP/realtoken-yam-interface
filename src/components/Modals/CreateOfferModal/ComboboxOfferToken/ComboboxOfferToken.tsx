@@ -145,7 +145,7 @@ export const ComboboxOfferToken = ({
     }
   }, [
     realTokenUserBalances,
-    realTokenUserBalances,
+    realTokenUserBalancesAreLoading, // Fixed: was 'realTokenUserBalances' again
     type,
     assetsBalances,
     assetsBalancesAreLoading,
@@ -156,10 +156,12 @@ export const ComboboxOfferToken = ({
       data.map((item) => {
         const balance =
           userBalances[item.value.toLowerCase()] || new BigNumber(0);
+        const selected = item.value.toLowerCase() === value?.toLowerCase();
+        
         return {
           ...item,
           balance,
-          selected: item.value.toLowerCase() === value?.toLowerCase(),
+          selected,
         };
       }),
     [userBalances, userBalancesAreLoading, data, value]
@@ -168,7 +170,8 @@ export const ComboboxOfferToken = ({
   const sortedDatas = useMemo(
     () =>
       dataWithAmounts.sort((a, b) => {
-        return b.balance.comparedTo(a.balance);
+        const comparison = b.balance.comparedTo(a.balance);
+        return comparison ?? 0; // Return 0 if comparison is null
       }),
     [dataWithAmounts]
   );
